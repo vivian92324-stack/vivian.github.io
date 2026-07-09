@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yi-Ting (Vivian) Han | AFL Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Design System & Clean Layout Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border: #e5e7eb;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Navbar Styling */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Hero Section with Image Side Layout */
+        #hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 9rem 0 6rem 0;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--bg-white);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-img-container svg {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            background-color: var(--bg-white);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            border-color: var(--text-muted);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .highlight-box h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Education & Timeline Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-white);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background: var(--bg-white);
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: var(--bg-white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skills-category {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .skills-category h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 1rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-bar {
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            background: var(--primary);
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .project-img-svg {
+            width: 100%;
+            height: 180px;
+            display: block;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            background: var(--bg-light);
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Experience Section */
+        #experience {
+            background: var(--bg-white);
+        }
+
+        .exp-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .exp-title h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .exp-title p {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .exp-bullets {
+            padding-left: 1.25rem;
+        }
+
+        .exp-bullets li {
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .contact-details i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .contact-form {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-main);
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                gap: 2.5rem;
+                transition: var(--transition);
+                border-top: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-img-container {
+                order: -1; /* Place image on top in mobile */
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 23px;
+            }
+
+            .right {
+                left: 0;
+            }
+
+            .exp-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#hero" class="logo">Yi-Ting Han.</a>
+            <button class="hamburger" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-tag">Applied Foreign Languages Major</span>[cite: 1]
+                    <h1>Bridging Languages with Digital Innovation</h1>
+                    <p>Hi, I'm Yi-Ting (Vivian) Han. I specialize in multilingual communication, educational curriculum design, and clean multimedia content creation[cite: 1].</p>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hero-img-container">
+                    <!-- Crisp inline SVG illustration: Modern digital workspace -->
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="300" fill="#f8fafc"/>
+                        <circle cx="200" cy="150" r="100" fill="#e0f2fe"/>
+                        <rect x="120" y="90" width="160" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+                        <rect x="135" y="105" width="130" height="80" rx="4" fill="#3b82f6" opacity="0.1"/>
+                        <line x1="160" y1="125" x2="220" y2="125" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="160" y1="145" x2="240" y2="145" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="160" y1="160" x2="200" y2="160" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="185" y="200" width="30" height="35" fill="#cbd5e1"/>
+                        <path d="M150 235 L250 235 L240 245 L160 245 Z" fill="#94a3b8"/>
+                        <circle cx="290" cy="120" r="25" fill="#dbeafe"/>
+                        <path d="M285 120 L295 120 M290 115 M290 120 L295 125" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                        <text x="277" y="125" font-family="sans-serif" font-weight="bold" font-size="14" fill="#2563eb">A</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I am a highly driven Applied Foreign Languages student with a solid background in linguistic training[cite: 1]. My primary expertise centers on English education, cross-cultural communication, and digital content design[cite: 1].</p>
+                    <p>Known for my strong sense of accountability and adaptability, I thrive on translating complex linguistic structures into tidy, accessible, and intuitive visual materials that enhance student engagement[cite: 1].</p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-box">
+                        <h4>Multilingual Pivot</h4>
+                        <p>Specialized in English with a continuous focus on acquiring Korean and Japanese to widen international perspectives[cite: 1].</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>Digital Integration</h4>
+                        <p>Combining core language expertise with analytics and software application skills to boost operational workflow efficiency[cite: 1].</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Oct 2021 – Jan 2027 (Expected)</div>[cite: 1]
+                        <h3>B.A. in Applied Foreign Languages</h3>[cite: 1]
+                        <p style="color: var(--primary); font-weight: 500;">Lunghwa University of Science and Technology</p>[cite: 1]
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-muted);">Focused on pedagogical methodologies, advanced business translation, and instructional media design.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Sep 2018 – Jun 2021</div>[cite: 1]
+                        <h3>High School Diploma in Applied English</h3>[cite: 1]
+                        <p style="color: var(--primary); font-weight: 500;">Taoyuan Municipal Shoushan High School</p>[cite: 1]
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-muted);">Acquired fundamental linguistic parameters, conversational competencies, and specialized writing layouts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Professional Skills</h2>
+            <div class="skills-grid">
+                <div class="skills-category">
+                    <h3><i class="fa-solid fa-language"></i> Languages & Credentials</h3>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="skill-info"><span>TOEIC Listening & Reading (725/990)</span>[cite: 1]<span>75%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-info"><span>CSEPT English Proficiency (Level 2)</span>[cite: 1]<span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-info"><span>Japanese & Korean (Elementary Grammar)</span>[cite: 1]<span>45%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 45%"></div></div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="skills-category">
+                    <h3><i class="fa-solid fa-laptop-code"></i> Digital & Systems Literacy</h3>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="skill-info"><span>Microsoft Office Specialist (MOS)</span>[cite: 1]<span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-info"><span>Google Analytics Certification</span>[cite: 1]<span>80%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-info"><span>Multimedia & Visual Layout Formatting</span>[cite: 1]<span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Key Projects & Awards</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <!-- Award/Competition Vector Graphic -->
+                    <svg class="project-img-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="320" height="180" fill="#eff6ff"/>
+                        <circle cx="160" cy="85" r="45" fill="#fef08a"/>
+                        <path d="M140 65 L180 65 L170 100 L150 100 Z" fill="#eab308"/>
+                        <rect x="145" y="105" width="30" height="8" fill="#ca8a04"/>
+                        <path d="M130 55 C120 70, 120 85, 140 85 M190 55 C200 70, 200 85, 180 85" stroke="#eab308" stroke-width="4" fill="none"/>
+                        <text x="145" y="150" font-family="sans-serif" font-weight="bold" font-size="12" fill="#1e3a8a">GLAD Finals</text>
+                    </svg>
+                    <div class="project-info">
+                        <h3>National Bilingual Competition</h3>
+                        <p>Achieved 1st Runner-Up (National Finals) in the 13th Professional English Listening, Writing, and Speaking Championship[cite: 1].</p>
+                        <div class="project-tags">
+                            <span>GLAD</span><span>Speech & Listening</span><span>National Award</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <!-- Vocabulary Precision Vector Graphic -->
+                    <svg class="project-img-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="320" height="180" fill="#f0fdf4"/>
+                        <rect x="70" y="45" width="180" height="90" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+                        <circle cx="110" cy="90" r="22" fill="#dcfce7"/>
+                        <text x="104" y="96" font-family="sans-serif" font-weight="bold" font-size="18" fill="#166534">V</text>
+                        <line x1="150" y1="80" x2="220" y2="80" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="150" y1="95" x2="200" y2="95" stroke="#86efac" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="150" y1="110" x2="210" y2="110" stroke="#86efac" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <div class="project-info">
+                        <h3>Taoyuan English Elite Cup</h3>
+                        <p>Awarded Champion (5th Edition) and 1st Runner-Up (4th Edition) in professional terminology competency trials[cite: 1].</p>
+                        <div class="project-tags">
+                            <span>Taoyuan City</span><span>PVQC</span><span>Linguistic Precision</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <!-- Clean Layout Graphic Design Placeholder -->
+                    <svg class="project-img-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="320" height="180" fill="#fafafa"/>
+                        <!-- Grid presentation simulation -->
+                        <rect x="40" y="35" width="65" height="50" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+                        <rect x="125" y="35" width="65" height="50" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+                        <rect x="210" y="35" width="65" height="50" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+                        <rect x="40" y="100" width="65" height="50" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+                        <rect x="125" y="100" width="65" height="50" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+                        <rect x="210" y="100" width="65" height="50" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+                        <circle cx="72" cy="125" r="12" fill="#dbeafe"/>
+                    </svg>
+                    <div class="project-info">
+                        <h3>Clean-Layout Educational Media</h3>
+                        <p>Designed a systematic suite of digital flashcards and introductory video lessons, structured into uncluttered visual grids to prevent student cognitive overload[cite: 1].</p>
+                        <div class="project-tags">
+                            <span>Instructional Design</span><span>Multimedia</span><span>Clean UI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-title">
+                        <h3>Teaching Assistant</h3>[cite: 1]
+                        <p>Lunghwa University of Science and Technology</p>[cite: 1]
+                    </div>
+                    <div class="exp-date">Dec 2025 – Jun 2026</div>[cite: 1]
+                </div>
+                <ul class="exp-bullets">
+                    <li>Coordinated with faculty to construct course syllabus flowcharts and assemble responsive multimedia learning aids[cite: 1].</li>
+                    <li>Managed day-to-day classroom administration parameters and handled direct student-faculty advisory correspondence[cite: 1].</li>
+                    <li>Conducted tailored auxiliary tutorials for underperforming students, utilizing visual scaffolding techniques to maximize learning outcomes[cite: 1].</li>
+                    <li>Engineered evaluation frameworks, proofed mid-term metrics, and generated student progress data reporting structures[cite: 1].</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's collaborate</h3>
+                    <p>Open for full-time employment roles, instructional design tasks, language services, or administrative coordination initiatives.</p>
+                    <ul class="contact-details">
+                        <li><i class="fa-solid fa-envelope"></i> vivian92324@gmail.com[cite: 1]</li>
+                        <li><i class="fa-solid fa-phone"></i> +886 979-920-324[cite: 1]</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Guishan District, Taoyuan City[cite: 1]</li>
+                    </ul>
+                </div>
+                <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yi-Ting (Vivian) Han. All rights reserved. Clean Layout Design Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Navigation Logic -->
+    <script>
+        // Responsive Hamburger Toggle Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Close mobile menu when clicking link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Dynamic Active Navigation Highlight during Scrolling
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Simple client form handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for reaching out! Your message simulated transmission successfully.');
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
